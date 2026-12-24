@@ -11,7 +11,8 @@ public class UnityCodeOutput
         new CodeGenerator().Generate(data, definitions);
         new GeneratedCodeCompiler().Compile(definitions, workspace.Folder("UnityCompile"));
         string plan = new LoadPlanGenerator().Generate(data, workspace.Folder("UnityLoadPlan"), jsonFiles);
-        new ClientLoadPlanCompiler().Compile(client, definitions, plan, preserveDefinitions);
+        byte[] compiled = new ClientLoadPlanCompiler().Compile(client, definitions, plan, preserveDefinitions);
+        new ClientLoadCheck().Run(compiled, jsonFiles);
         return [.. Directory.EnumerateFiles(definitions, "*.cs", SearchOption.AllDirectories).Select(path =>
             new OutputFile(Path.GetFileName(Path.GetDirectoryName(path)) == "Enums"
                 ? OutputCatalog.EnumsFolder + "/" + Path.GetFileName(path)

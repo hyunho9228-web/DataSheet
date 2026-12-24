@@ -1,5 +1,7 @@
 # DataSheet
 
+2026-12-24 연출 시간표 클라이언트 읽기: 로딩 계획이 `presentation` 시간표를 `PresentationSequence` 표로 등록합니다(파일 이름 순, 0개여도 빈 표). 배포 때 `ClientLoadCheck`가 컴파일된 클라이언트의 `PresentationSequenceReader`로 배포 후보 시간표를 모두 읽어 보고, 읽지 못하면 배포를 멈춥니다(연출 설계 검사 9). 회귀 검사는 `AutoLoadingChecks`에 읽기 묶음을 더했습니다.
+
 2026-12-24 배포 도구 연출 검사: `presentation/{SequenceID}.json`을 `PresentationJsonRule`이 검사합니다(PresentationCue와의 짝, 단순·복합 값 구분, 사건 종류별 SourceID, 트랙 필드·값·참조, OVERLAY 3000ms·LOCKED 15000ms, OVERLAY 카메라·CanSkip 제한, PRESENTATION_SEEN 대상). `PresentationAssetValidator`가 번호 표의 프리팹·마스크와 연출이 쓰는 소리 파일·`.meta`를 확인합니다. 회귀 검사 358개 통과 뒤 `DeployData.exe`를 다시 만들었고, [임시] 시간표 50001~50008을 `presentation` 폴더에 두었습니다. 클라이언트 읽기 검사와 로딩 계획 등록은 클라이언트 읽기 코드와 함께 진행합니다.
 
 2026-12-24 연출 시트 구조와 [임시] 행 배포: `tables/Story.xlsx` PresentationCue 열을 연출용 12개(ConditionSetID·SequenceID·VfxID·SoundID·ShakeStrength·ShakeMs·Priority·Weight·PlayMode 추가, 옛 VfxKey 삭제)로 바꾸고, 사건 종류 허용값을 연출 설계 4.4의 11개로 넓혔습니다. 번호 표 탭 PresentationVfx·PresentationColor·PresentationMask와 README 탭을 추가했습니다. [임시] 행은 PresentationCue 83001~83011, PresentationColor 56001~56004입니다. `tables/Rule.xlsx`에는 Condition Type PRESENTATION_SEEN, [임시] ConditionSet 61001·Condition 62001, README 탭을 넣었습니다. 복합 연출 시간표(50001~50008)는 도구에 presentation 검사가 없어 파일로 두지 않고 기획자 안내 10.3에 원본으로 둡니다(`presentation` 폴더를 만들면 `--check`가 멈춤). 클라이언트 `PresentationCue.cs`를 함께 바꿨고 `--deploy` 67개 탭 완료, 클라이언트 `Verify-Project.ps1 -CompileUnity` 통과. [기획자 사용 안내](../Human_Ghost-/Docs/기획자용%20안내문서/연출%20데이터%20작성과%20사용%20안내.md) · [개발자 설계](../Human_Ghost-/Docs/개발자용%20설계문서/연출%20데이터%20자동%20추출과%20배포%20설계.md)

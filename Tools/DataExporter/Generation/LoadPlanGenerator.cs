@@ -9,6 +9,8 @@ public sealed class LoadPlanGenerator
     {
         OutputFile[] shrineFiles = jsonFiles?.Where(file => file.RelativePath.StartsWith(OutputCatalog.ShrineFolder + "/", StringComparison.Ordinal)).ToArray() ?? [];
         OutputFile[] galimgilFiles = jsonFiles?.Where(file => file.RelativePath.StartsWith(OutputCatalog.GalimgilFolder + "/", StringComparison.Ordinal)).ToArray() ?? [];
+        OutputFile[] presentationFiles = jsonFiles?.Where(file => file.RelativePath.StartsWith(OutputCatalog.PresentationFolder + "/", StringComparison.Ordinal))
+            .OrderBy(file => file.RelativePath, StringComparer.Ordinal).ToArray() ?? [];
         var code = new StringBuilder("// 시트 규칙에서 자동 생성한 로딩 계획입니다. 직접 수정하지 마세요.\nusing System.Threading;\nusing System.Threading.Tasks;\nusing HumanGhost.Data.Definitions;\nusing HumanGhost.Data.Storage;\n\nnamespace HumanGhost.Data.Infrastructure\n{\n    internal static class GeneratedDataLoadPlan\n    {\n");
         foreach (OutputFormat format in new[] { OutputFormat.Csv, OutputFormat.Json })
         {
@@ -46,6 +48,16 @@ public sealed class LoadPlanGenerator
             }
             if (format == OutputFormat.Json && galimgilFiles.Length > 0)
                 code.Append("            var galimgilReader = new HumanGhost.Data.Mapping.GalimgilDefinitionReader();\n            catalog.RegisterDefinition(await loader.ReadJsonAsync(\"galimgil_reward\", galimgilReader.Read, token));\n");
+            if (format == OutputFormat.Json)
+            {
+                // 연출 시간표는 파일이 0개여도 빈 표로 등록해, 재생 쪽이 표 유무를 따로 확인하지 않게 합니다.
+                // 목록은 파일 수만큼 처음부터 잡아 늘리며 다시 할당하지 않고, 읽기 객체는 초기화가 끝나면 버려집니다.
+                code.Append("            var presentationReader = new HumanGhost.Data.Mapping.PresentationSequenceReader();\n");
+                code.Append($"            var presentationSequences = new System.Collections.Generic.List<PresentationSequence>({presentationFiles.Length});\n");
+                foreach (OutputFile file in presentationFiles)
+                    code.Append($"            presentationSequences.Add(await loader.ReadJsonAsync(\"{Path.GetFileNameWithoutExtension(file.RelativePath)}\", presentationReader.Read, token));\n");
+                code.Append("            catalog.Register(new DataTable<PresentationSequence>(presentationSequences, row => row.SequenceID));\n");
+            }
             code.Append("            await Task.CompletedTask;\n            return catalog;\n        }\n");
         }
         code.Append("    }\n}\n");
