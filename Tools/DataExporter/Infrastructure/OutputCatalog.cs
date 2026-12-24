@@ -9,6 +9,7 @@ public static class OutputCatalog
     public const string ShrineFolder = "Assets/Data/Json/shrine";
     public const string GalimgilFolder = "Assets/Data/Json/galimgil";
     public const string DialogueFolder = "Assets/Data/Json/dialogue";
+    public const string PresentationFolder = "Assets/Data/Json/presentation";
     public static string JsonAssetPath(string sourceRelative) => "Assets/Data/Json/"
         + (sourceRelative.StartsWith("stats/", StringComparison.Ordinal) ? sourceRelative[6..] : sourceRelative);
     public static bool IsJsonPath(string path) => path.StartsWith("Assets/Data/Json/", StringComparison.Ordinal)

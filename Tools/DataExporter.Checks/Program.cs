@@ -31,6 +31,7 @@ GalimgilValidationChecks.Run(data, Assert, Fails, workspace);
 CutsceneValidationChecks.Run(data, Assert, Fails);
 NpcDeploymentChecks.Run(data, Assert, Fails, workspace);
 JsonPipelineChecks.Run(data, Assert, Fails, workspace);
+PresentationValidationChecks.Run(data, Assert, Fails, workspace);
 EnumDeploymentChecks.Run(data, Assert, Fails, workspace);
 SoundSchemaChecks.Run(data, Assert, Fails);
 int expectedTables = Directory.EnumerateFiles("tables", "*.xlsx", SearchOption.AllDirectories)

@@ -42,6 +42,7 @@ try
         }
         IReadOnlyList<OutputFile> jsonFiles = new JsonAssetPipeline().Collect(root, workspace.Folder("JsonAssets"), data);
         files.AddRange(jsonFiles);
+        new PresentationAssetValidator().Validate(data, client, jsonFiles);
         OutputCatalog.ValidateJsonNames(files);
         files.AddRange(new UnityCodeOutput().Create(data, client, workspace, jsonFiles, preserveDefinitions: !sourceOnly));
         if (deploy) new DeploymentService().Deploy(files, client, workspace);
