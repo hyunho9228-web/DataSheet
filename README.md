@@ -1,5 +1,7 @@
 # DataSheet
 
+2026-12-28 사망 관련 미사용 데이터 삭제: 사망하면 마지막 저장으로 돌아가는 규칙이 확정돼 `tables/Story.xlsx`의 빈 탭 DeathRule·DeathRuleLoss와 `tables/Currency.xlsx`의 DeathLossRate 열을 삭제하고 배포했습니다. 번호 71001~71999·87001~87999는 다시 쓰지 않습니다. 65개 탭 검사와 회귀 검사 369개를 통과했으며 도구 소스와 EXE는 바꾸지 않았습니다.
+
 2026-12-24 연출 시간표 클라이언트 읽기: 로딩 계획이 `presentation` 시간표를 `PresentationSequence` 표로 등록합니다(파일 이름 순, 0개여도 빈 표). 배포 때 `ClientLoadCheck`가 컴파일된 클라이언트의 `PresentationSequenceReader`로 배포 후보 시간표를 모두 읽어 보고, 읽지 못하면 배포를 멈춥니다(연출 설계 검사 9). 회귀 검사는 `AutoLoadingChecks`에 읽기 묶음을 더했습니다.
 
 2026-12-24 배포 도구 연출 검사: `presentation/{SequenceID}.json`을 `PresentationJsonRule`이 검사합니다(PresentationCue와의 짝, 단순·복합 값 구분, 사건 종류별 SourceID, 트랙 필드·값·참조, OVERLAY 3000ms·LOCKED 15000ms, OVERLAY 카메라·CanSkip 제한, PRESENTATION_SEEN 대상). `PresentationAssetValidator`가 번호 표의 프리팹·마스크와 연출이 쓰는 소리 파일·`.meta`를 확인합니다. 회귀 검사 358개 통과 뒤 `DeployData.exe`를 다시 만들었고, [임시] 시간표 50001~50008을 `presentation` 폴더에 두었습니다. 클라이언트 읽기 검사와 로딩 계획 등록은 클라이언트 읽기 코드와 함께 진행합니다.
