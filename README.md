@@ -1,6 +1,6 @@
 # DataSheet
 
-2026-12-28 사망 관련 미사용 데이터 삭제: 사망하면 마지막 저장으로 돌아가는 규칙이 확정돼 `tables/Story.xlsx`의 빈 탭 DeathRule·DeathRuleLoss와 `tables/Currency.xlsx`의 DeathLossRate 열을 삭제하고 배포했습니다. 번호 71001~71999·87001~87999는 다시 쓰지 않습니다. 65개 탭 검사와 회귀 검사 369개를 통과했으며 도구 소스와 EXE는 바꾸지 않았습니다.
+2026-12-28 사망 관련 미사용 데이터 삭제: 사망하면 마지막 저장으로 돌아가는 규칙이 확정돼 `tables/Story.xlsx`의 빈 탭 DeathRule·DeathRuleLoss와 `tables/Currency.xlsx`의 DeathLossRate 열을 삭제하고 배포했습니다. 번호 71001~71999·87001~87999는 다시 쓰지 않습니다. 65개 탭 검사와 회귀 검사 369개를 통과했으며 도구 소스와 EXE는 바꾸지 않았습니다. 이어서 서낭당 `stats/shrine/shrine_level.json`의 `deathSoulLossRate`도 삭제하고 `ShrineJsonRule`의 필수 검사를 뺀 뒤 `DeployData.exe`를 다시 만들었습니다. 이전 EXE는 이 값이 없으면 배포를 멈추므로 원본과 EXE를 함께 받아야 합니다.
 
 2026-12-24 연출 시간표 클라이언트 읽기: 로딩 계획이 `presentation` 시간표를 `PresentationSequence` 표로 등록합니다(파일 이름 순, 0개여도 빈 표). 배포 때 `ClientLoadCheck`가 컴파일된 클라이언트의 `PresentationSequenceReader`로 배포 후보 시간표를 모두 읽어 보고, 읽지 못하면 배포를 멈춥니다(연출 설계 검사 9). 회귀 검사는 `AutoLoadingChecks`에 읽기 묶음을 더했습니다.
 
