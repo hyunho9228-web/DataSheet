@@ -5,3 +5,9 @@
 @../Human_Ghost-/AGENTS.md
 
 @AGENTS.md
+
+```mermaid
+flowchart LR
+    A["CLAUDE.md"] --> B["공통 규칙: 클라이언트 AGENTS.md"]
+    A --> C["전용 규칙: DataSheet AGENTS.md"]
+```
